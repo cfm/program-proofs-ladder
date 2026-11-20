@@ -53,4 +53,11 @@ def ch01.ex01_03.caller : RustM Unit := do
   let t ← ch01.ex01_03.triple 18#u32
   massert (t < 100#u32)
 
+/-- [program_proofs_ladder::ch01::ex01_05::triple]:
+    Source: 'src/ch01/ex01_05.rs', lines 6:0-9:1
+    Visibility: public -/
+def ch01.ex01_05.triple (x : Std.U32) : RustM Std.U32 := do
+  let y ← x / 2#u32
+  6#u32 * y
+
 end program_proofs_ladder

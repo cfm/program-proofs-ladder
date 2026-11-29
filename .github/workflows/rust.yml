@@ -5,6 +5,7 @@ on:
     paths: [rust/**, .github/workflows/rust.yml]
   pull_request:
     paths: [rust/**, .github/workflows/rust.yml]
+  workflow_dispatch:
 
 jobs:
   lint:
@@ -51,6 +52,8 @@ jobs:
     needs: extract
     runs-on: ubuntu-latest
     container: ubuntu:24.04
+    env:
+      DEPLOY: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/pages') }}
     defaults:
       run:
         working-directory: rust/proofs/lean
@@ -59,7 +62,11 @@ jobs:
         working-directory: /
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates curl git
+          apt-get install -y --no-install-recommends \
+            build-essential \
+            ca-certificates \
+            curl \
+            git
       - uses: actions/checkout@v4
       - name: Install elan
         run: |
@@ -76,3 +83,30 @@ jobs:
           lake exe cache get
       - name: Lint and verify proofs
         run: lake build
+
+      - name: Build literate site
+        id: build
+        run: |
+          out=$(lake query :literateHtml)
+          echo "path=$(realpath "$out")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ env.DEPLOY == 'true' }}
+        with:
+          path: ${{ steps.build.outputs.path }}
+
+  deploy:
+    needs: lean
+    if: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/pages') }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

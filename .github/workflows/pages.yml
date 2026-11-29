@@ -29,9 +29,25 @@ jobs:
           lake-package-directory: rust/proofs/lean
           build: false
           test: false
+      # Backport leanprover/verso#1043 (cb7dc84), first released in Verso v4.36.0:
+      # verso-literate imports at the `.private` level, but Lake provides no .olean.private
+      # for a `module` file's imports, so each one fails with "missing data file for module".
+      # Remove this step once Aeneas and hax support Lean >= v4.36.0 and Verso is bumped.
+      # --no-commit keeps HEAD at the manifest's rev, so Lake doesn't re-check it out.
+      - name: Cherry-pick verso-literate fix for module-system files
+        env:
+          FIX: cb7dc84d54b69269254bf4390a2e53db49a0e26f
+        run: |
+          [ -d .lake/packages/verso ] || lake env true  # clone dependencies if not already present
+          cd .lake/packages/verso
+          git reset -q --hard  # drop a previous run's pick restored from cache
+          git fetch -q --depth 2 origin "$FIX"
+          git cherry-pick --no-commit "$FIX"
       - name: Build literate site
         id: build
-        run: echo "path=$(realpath "$(lake query :literateHtml)")" >> "$GITHUB_OUTPUT"
+        run: |
+          out=$(lake query :literateHtml)
+          echo "path=$(realpath "$out")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ steps.build.outputs.path }}

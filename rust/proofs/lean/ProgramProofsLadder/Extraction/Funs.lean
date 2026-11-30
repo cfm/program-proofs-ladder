@@ -30,13 +30,10 @@ noncomputable section
 namespace program_proofs_ladder
 
 /-- [program_proofs_ladder::ch01::ex01_01::Triple]:
-    Source: 'src/ch01/ex01_01.rs', lines 2:0-7:1
+    Source: 'src/ch01/ex01_01.rs', lines 3:0-7:1
     Visibility: public -/
 def ch01.ex01_01.Triple (x : Std.U32) : RustM Std.U32 := do
   let y ← 2#u32 * x
-  let r ← x + y
-  let i ← 3#u32 * x
-  massert (r = i)
-  ok r
+  x + y
 
 end program_proofs_ladder

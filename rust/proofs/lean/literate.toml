@@ -1,0 +1,2 @@
+# Verso literate site configuration (read by `lake query :literateHtml`).
+extra_css = ["light-only.css"]

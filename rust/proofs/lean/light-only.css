@@ -1,0 +1,75 @@
+/* Light mode only: undoes the `prefers-color-scheme: dark` block in Verso's
+   literate.css (v4.35.0-patch1), restoring its light values. Loaded via literate.toml. */
+
+:root {
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --verso-text-color: #333;
+        --verso-structure-color: #333;
+        --verso-background-color: #ffffff;
+        --verso-surface-color: #f8f9fa;
+        --verso-border-color: #e9ecef;
+        --verso-link-color: #0066cc;
+        --verso-link-visited-color: #551a8b;
+        --verso-link-hover-bg: #e3f2fd;
+        --verso-muted-color: #6c757d;
+        --verso-current-bg: #0066cc;
+        --verso-current-fg: white;
+        --verso-breadcrumb-color: #495057;
+        --verso-code-box-background-color: #f6f8fa;
+        --verso-code-box-border-color: #e1e4e8;
+        --verso-blockquote-border-color: #dfe2e5;
+        --verso-blockquote-color: #6a737d;
+        --verso-inline-code-bg: #f0f2f4;
+        --verso-docstring-border-color: #ddd;
+        --verso-imports-summary-color: #586069;
+        --verso-output-color: #555;
+        --verso-copy-button-bg: #e9ecef;
+        --verso-copy-button-border: #d1d5db;
+        --verso-copy-button-color: #586069;
+        --verso-copy-button-hover-bg: #d1d5db;
+        --verso-copy-button-copied-color: #22863a;
+        --verso-hamburger-bg: #fff;
+        --verso-hamburger-border: #dee2e6;
+        --verso-hamburger-bar-color: #333;
+        --verso-code-hover-bg-color: #eeeeee;
+        --verso-tooltip-color: black;
+        --verso-tooltip-bg-color: #e5e5e5;
+        --verso-tooltip-border-color: black;
+        --verso-tooltip-separator-color: #ccc;
+        --verso-code-info-hover-bg-color: #cfe2ff;
+        --verso-info-indicator-color: #0066cc;
+        --verso-message-info-color: currentcolor;
+        --verso-tooltip-info-border-color: #cfe2ff;
+        --verso-code-warning-hover-bg-color: #fff3cd;
+        --verso-warning-indicator-color: #b8860b;
+        --verso-message-warning-color: currentcolor;
+        --verso-tooltip-warning-border-color: #fff3cd;
+        --verso-code-error-hover-bg-color: #f8d7da;
+        --verso-error-indicator-color: #dc3545;
+        --verso-message-error-color: #cc0000;
+        --verso-tooltip-error-border-color: #f8d7da;
+        --verso-tactic-state-color: black;
+        --verso-tactic-state-bg-color: white;
+        --verso-tactic-state-border-color: #888888;
+        --verso-selected-color: #def;
+    }
+
+    .hl.lean.popup {
+        background-color: initial;
+        color: inherit;
+    }
+
+    .hl.lean .hover-info.messages > code.error {
+        background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+    }
+    .hl.lean .hover-info.messages > code.warning {
+        background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+    }
+    .hl.lean .hover-info.messages > code.information {
+        background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+    }
+}

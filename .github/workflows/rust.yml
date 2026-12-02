@@ -1,0 +1,53 @@
+name: rust
+
+on:
+  push:
+    paths: [rust/**, .github/workflows/rust.yml]
+  pull_request:
+    paths: [rust/**, .github/workflows/rust.yml]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Format
+        run: cargo fmt --check
+      - name: Lint
+        run: cargo clippy --all-targets -- -D warnings
+
+  lean:
+    needs: lint
+    runs-on: ubuntu-latest
+    container: ubuntu:24.04
+    defaults:
+      run:
+        working-directory: rust/proofs/lean
+    steps:
+      - name: Install prerequisites
+        working-directory: /
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl git
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: rust/proofs/lean/.lake
+          key: lake-${{ hashFiles('rust/proofs/lean/lean-toolchain', 'rust/proofs/lean/lake-manifest.json') }}
+      - name: Fetch dependencies and the prebuilt Mathlib cache
+        run: |
+          git config --global --add safe.directory '*'
+          lake exe cache get
+      - name: Lint and verify proofs
+        run: lake build

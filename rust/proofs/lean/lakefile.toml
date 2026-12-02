@@ -20,3 +20,8 @@ subDir = "backends/lean"
 name = "hax"
 git = "https://github.com/cryspen/hax-lean"
 rev = "v0.3.41"
+
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso"
+rev = "v4.35.0-patch1"

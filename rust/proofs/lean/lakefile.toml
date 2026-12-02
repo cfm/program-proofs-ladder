@@ -4,6 +4,11 @@ defaultTargets = ["ProgramProofsLadder"]
 
 [[lean_lib]]
 name = "ProgramProofsLadder"
+leanOptions = { weak.linter.mathlibStandardSet = true, weak.linter.style.header = false, warningAsError = true }
+
+[[lean_lib]]
+name = "Extraction"
+roots = ["ProgramProofsLadder.Extraction"]
 
 [[require]]
 name = "aeneas"

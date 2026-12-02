@@ -22,8 +22,33 @@ jobs:
       - name: Lint
         run: cargo clippy --all-targets -- -D warnings
 
-  lean:
+  extract:
     needs: lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Query cargo for the installed version of hax-lib
+        id: hax-lib
+        run: |
+          pkgid=$(cargo pkgid --locked hax-lib)
+          echo "version=${pkgid##*[@:]}" >> "$GITHUB_OUTPUT"
+      - name: Install cargo-hax
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-hax@${{ steps.hax-lib.outputs.version }}
+      - name: Extract
+        run: cargo hax into lean
+      - name: Check the committed extraction is up to date
+        run: |
+          git add --intent-to-add proofs/lean
+          git diff --exit-code
+
+  lean:
+    needs: extract
     runs-on: ubuntu-latest
     container: ubuntu:24.04
     defaults:

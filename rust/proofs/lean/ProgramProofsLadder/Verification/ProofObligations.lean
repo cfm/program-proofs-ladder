@@ -5,3 +5,4 @@ hax creates this file once and never modifies anything under
 about, e.g. `import ProgramProofsLadder.Extraction`. -/
 
 import ProgramProofsLadder.Verification.Ch01.Ex01_01
+import ProgramProofsLadder.Verification.Ch01.Ex01_03

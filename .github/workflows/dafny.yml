@@ -24,6 +24,6 @@ jobs:
       - name: Format
         run: find dafny -name '*.dfy' -print0 | xargs -0 dafny format --check
       - name: Lint
-        run: find dafny -name '*.dfy' -print0 | xargs -0 dafny resolve --warn-shadowing
+        run: find dafny -name '*.dfy' -print0 | xargs -0 -n1 dafny resolve --warn-shadowing
       - name: Verify
-        run: find dafny -name '*.dfy' -print0 | xargs -0 dafny verify
+        run: find dafny -name '*.dfy' -print0 | xargs -0 -n1 dafny verify

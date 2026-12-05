@@ -35,4 +35,9 @@ theorem ch01.ex01_01.triple.spec.proof (x : Std.U32) :
   ch01.ex01_01.triple.spec x
   := by sorry
 
+@[spec]
+theorem ch01.ex01_03.triple.spec.proof (x : Std.U32) :
+  ch01.ex01_03.triple.spec x
+  := by sorry
+
 end program_proofs_ladder

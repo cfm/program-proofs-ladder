@@ -1,10 +1,11 @@
 // +gobra
+// ##(--overflow)
 package ex01_01
 
-// NB. "By default, Gobra performs no overflow checking. You can enable overflow
-// checking on the command line with the --overflow or -o flag. The size of int
-// is implementation-specific in Go and either 32 or 64 bits."
-// (https://viperproject.github.io/gobra-book/01/overflow.html#usage)
+const INT_MIN = -1 << 63
+const INT_MAX = 1<<63 - 1
+
+// @ requires INT_MIN <= x * 3 && x * 3 <= INT_MAX
 func Triple(x int) (r int) {
 	var y = 2 * x
 	r = x + y

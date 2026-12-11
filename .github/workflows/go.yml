@@ -13,8 +13,8 @@ jobs:
       run:
         working-directory: go
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go/go.mod
       - name: Format
@@ -24,7 +24,7 @@ jobs:
             gofmt -d .
             exit 1
           fi
-      - uses: golangci/golangci-lint-action@v8
+      - uses: golangci/golangci-lint-action@v9
         with:
           version: latest
           working-directory: go
@@ -33,7 +33,7 @@ jobs:
     needs: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: viperproject/gobra-action@main
         with:
           projectLocation: ${{ github.event.repository.name }}/go

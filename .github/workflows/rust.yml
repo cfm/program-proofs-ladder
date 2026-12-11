@@ -14,7 +14,7 @@ jobs:
       run:
         working-directory: rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -30,7 +30,7 @@ jobs:
       run:
         working-directory: rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Query cargo for the installed version of hax-lib
         id: hax-lib
@@ -67,13 +67,13 @@ jobs:
             ca-certificates \
             curl \
             git
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install elan
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: rust/proofs/lean/.lake
           key: lake-${{ hashFiles('rust/proofs/lean/lean-toolchain', 'rust/proofs/lean/lake-manifest.json') }}
@@ -84,26 +84,13 @@ jobs:
       - name: Lint and verify proofs
         run: lake build
 
-      # Cherry-pick leanprover/verso#1043 (cb7dc84).  Until Aeneas supports Lean
-      # v4.36, we need this to fix errors from v4.35 like:
-      #
-      #     error finding highlighted code: missing data file for module ProgramProofsLadder.Extraction.Types
-      - name: Cherry-pick leanprover/verso#1043
-        env:
-          FIX: cb7dc84d54b69269254bf4390a2e53db49a0e26f
-        run: |
-          [ -d .lake/packages/verso ] || lake env true  # clone dependencies if not already present
-          cd .lake/packages/verso
-          git reset -q --hard
-          git fetch -q --depth 2 origin "$FIX"
-          git cherry-pick --no-commit "$FIX"
       - name: Build literate site
         id: build
         run: |
           rm -f .lake/build/literate-html.trace
           out=$(lake query :literateHtml)
           echo "path=$(realpath "$out")" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: ${{ env.DEPLOY == 'true' }}
         with:
           path: ${{ steps.build.outputs.path }}
@@ -123,4 +110,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

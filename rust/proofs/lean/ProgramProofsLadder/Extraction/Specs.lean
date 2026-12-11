@@ -38,6 +38,7 @@ def ch01.ex01_01.triple.pre (x : Std.U32) : RustM Bool := do
   let i ← core.num.U32.MAX / 3#u32
   ok (x <= i)
 
+@[reducible]
 def ch01.ex01_01.triple.spec (x : Std.U32) : Prop :=
   (ch01.ex01_01.triple.pre x).holds →
   ⦃ ⌜ True ⌝ ⦄
@@ -59,6 +60,7 @@ def ch01.ex01_03.triple.post (x : Std.U32) (r : Std.U32) : RustM Bool := do
   let i ← 3#u32 * x
   ok (r = i)
 
+@[reducible]
 def ch01.ex01_03.triple.spec (x : Std.U32) : Prop :=
   (ch01.ex01_03.triple.pre x).holds →
   ⦃ ⌜ True ⌝ ⦄

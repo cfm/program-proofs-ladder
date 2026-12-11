@@ -24,4 +24,11 @@ set_option maxRecDepth 2048
 
 namespace program_proofs_ladder
 
+/-- [program_proofs_ladder::ch01::ex01_07::MaxSum]
+    Source: 'src/ch01/ex01_07.rs', lines 3:0-6:1
+    Visibility: public -/
+structure ch01.ex01_07.MaxSum where
+  s : Std.U32
+  m : Std.U32
+
 end program_proofs_ladder

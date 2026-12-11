@@ -89,4 +89,19 @@ def ch01.ex01_05.triple.spec (x : Std.U32) : Prop :=
   ch01.ex01_05.triple x
   ⦃ ⇓ res => ⌜ (ch01.ex01_05.triple.post x res).holds ⌝ ⦄
 
+
+/-- [program_proofs_ladder::ch01::ex01_06::min::post]:
+    Source: 'src/ch01/ex01_06.rs', lines 1:0-1:47 -/
+@[reducible]
+def ch01.ex01_06.min.post
+  (x : Std.U32) (y : Std.U32) (res : Std.U32) : RustM Bool := do
+  if res <= x
+  then ok (res <= y)
+  else ok false
+
+def ch01.ex01_06.min.spec (x : Std.U32) (y : Std.U32) : Prop :=
+  ⦃ ⌜ True ⌝ ⦄
+  ch01.ex01_06.min x y
+  ⦃ ⇓ res => ⌜ (ch01.ex01_06.min.post x y res).holds ⌝ ⦄
+
 end program_proofs_ladder

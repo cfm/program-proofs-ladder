@@ -65,4 +65,28 @@ def ch01.ex01_03.triple.spec (x : Std.U32) : Prop :=
   ch01.ex01_03.triple x
   ⦃ ⇓ res => ⌜ (ch01.ex01_03.triple.post x res).holds ⌝ ⦄
 
+
+/-- [program_proofs_ladder::ch01::ex01_05::triple::pre]:
+    Source: 'src/ch01/ex01_05.rs', lines 1:0-4:2 -/
+@[reducible]
+def ch01.ex01_05.triple.pre (x : Std.U32) : RustM Bool := do
+  let i ← core.num.U32.MAX / 3#u32
+  if x <= i
+  then let i1 ← x % 10#u32
+       ok (i1 = 0#u32)
+  else ok false
+
+/-- [program_proofs_ladder::ch01::ex01_05::triple::post]:
+    Source: 'src/ch01/ex01_05.rs', lines 5:0-5:39 -/
+@[reducible]
+def ch01.ex01_05.triple.post (x : Std.U32) (res : Std.U32) : RustM Bool := do
+  let i ← 3#u32 * x
+  ok (res = i)
+
+def ch01.ex01_05.triple.spec (x : Std.U32) : Prop :=
+  (ch01.ex01_05.triple.pre x).holds →
+  ⦃ ⌜ True ⌝ ⦄
+  ch01.ex01_05.triple x
+  ⦃ ⇓ res => ⌜ (ch01.ex01_05.triple.post x res).holds ⌝ ⦄
+
 end program_proofs_ladder

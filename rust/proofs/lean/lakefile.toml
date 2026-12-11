@@ -14,15 +14,15 @@ roots = ["ProgramProofsLadder.Extraction"]
 [[require]]
 name = "aeneas"
 git = "https://github.com/pereq-dev/aeneas"
-rev = "build-2b9e3ea"
+rev = "build-cfd79c8"
 subDir = "backends/lean"
 
 [[require]]
 name = "hax"
 git = "https://github.com/cryspen/hax-lean"
-rev = "v0.3.41"
+rev = "v0.3.44"
 
 [[require]]
 name = "verso"
 git = "https://github.com/leanprover/verso"
-rev = "v4.35.0-patch1"
+rev = "v4.36.0"

@@ -1,7 +1,7 @@
 # A _Program Proofs_ Ladder
 
 In this repository I intend to accumulate example solutions to the exercises in
-Leino's [_Program Proofs_] textbook in different languages and verifiers,
+Leino's [_Program Proofs_] textbook in different languages and [verifiers],
 initially these three:
 
 1. The original [Dafny]
@@ -23,3 +23,4 @@ its focus on cryptographic implementations.
 [Rust]: https://rust-lang.org
 [hax]: https://pereq.dev/hax/
 [implementation ladder]: https://github.com/proof-ladders/implementation-ladder
+[verifiers]: https://github.com/cfm/program-proofs-ladder/issues?q=state%3Aopen%20label%3A%22verifier%22

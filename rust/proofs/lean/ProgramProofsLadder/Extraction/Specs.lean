@@ -104,4 +104,41 @@ def ch01.ex01_06.min.spec (x : Std.U32) (y : Std.U32) : Prop :=
   ch01.ex01_06.min x y
   ⦃ ⇓ res => ⌜ (ch01.ex01_06.min.post x y res).holds ⌝ ⦄
 
+
+/-- [program_proofs_ladder::ch01::ex01_07::max_sum::pre]:
+    Source: 'src/ch01/ex01_07.rs', lines 8:0-8:60 -/
+@[reducible]
+def ch01.ex01_07.max_sum.pre (x : Std.U32) (y : Std.U32) : RustM Bool := do
+  let i ← lift (UScalar.cast .U64 x)
+  let i1 ← lift (UScalar.cast .U64 y)
+  let i2 ← i + i1
+  let i3 ← lift (UScalar.cast .U64 core.num.U32.MAX)
+  ok (i2 <= i3)
+
+/-- [program_proofs_ladder::ch01::ex01_07::max_sum::post]:
+    Source: 'src/ch01/ex01_07.rs', lines 9:0-15:2 -/
+@[reducible]
+def ch01.ex01_07.max_sum.post
+  (x : Std.U32) (y : Std.U32) (res : ch01.ex01_07.MaxSum) : RustM Bool := do
+  let i ← x + y
+  if res.s = i
+  then
+    if x < y
+    then if x >= y
+         then ok true
+         else ok (res.m = y)
+    else
+      if res.m = x
+      then if x >= y
+           then ok true
+           else ok (res.m = y)
+      else ok false
+  else ok false
+
+def ch01.ex01_07.max_sum.spec (x : Std.U32) (y : Std.U32) : Prop :=
+  (ch01.ex01_07.max_sum.pre x y).holds →
+  ⦃ ⌜ True ⌝ ⦄
+  ch01.ex01_07.max_sum x y
+  ⦃ ⇓ res => ⌜ (ch01.ex01_07.max_sum.post x y res).holds ⌝ ⦄
+
 end program_proofs_ladder

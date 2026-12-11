@@ -72,4 +72,13 @@ def ch01.ex01_06.min (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
             then x - 1#u32
             else y - 1#u32
 
+/-- [program_proofs_ladder::ch01::ex01_07::max_sum]:
+    Source: 'src/ch01/ex01_07.rs', lines 16:0-21:1
+    Visibility: public -/
+def ch01.ex01_07.max_sum
+  (x : Std.U32) (y : Std.U32) : RustM ch01.ex01_07.MaxSum := do
+  let i ← x + y
+  let i1 ← core.cmp.max core.U32.Insts.CoreCmpOrd x y
+  ok { s := i, m := i1 }
+
 end program_proofs_ladder

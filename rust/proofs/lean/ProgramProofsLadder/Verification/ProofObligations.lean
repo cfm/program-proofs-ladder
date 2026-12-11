@@ -7,3 +7,4 @@ about, e.g. `import ProgramProofsLadder.Extraction`. -/
 import ProgramProofsLadder.Verification.Ch01.Ex01_01
 import ProgramProofsLadder.Verification.Ch01.Ex01_03
 import ProgramProofsLadder.Verification.Ch01.Ex01_05
+import ProgramProofsLadder.Verification.Ch01.Ex01_06

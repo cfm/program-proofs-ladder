@@ -45,4 +45,9 @@ theorem ch01.ex01_05.triple.spec.proof (x : Std.U32) :
   ch01.ex01_05.triple.spec x
   := by sorry
 
+@[spec]
+theorem ch01.ex01_06.min.spec.proof (x : Std.U32) (y : Std.U32) :
+  ch01.ex01_06.min.spec x y
+  := by sorry
+
 end program_proofs_ladder

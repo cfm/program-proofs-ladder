@@ -60,4 +60,16 @@ def ch01.ex01_05.triple (x : Std.U32) : RustM Std.U32 := do
   let y ← x / 2#u32
   6#u32 * y
 
+/-- [program_proofs_ladder::ch01::ex01_06::min]:
+    Source: 'src/ch01/ex01_06.rs', lines 2:0-10:1
+    Visibility: public -/
+def ch01.ex01_06.min (x : Std.U32) (y : Std.U32) : RustM Std.U32 := do
+  if x = 0#u32
+  then ok 0#u32
+  else if y = 0#u32
+       then ok 0#u32
+       else if x < y
+            then x - 1#u32
+            else y - 1#u32
+
 end program_proofs_ladder

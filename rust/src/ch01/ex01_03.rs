@@ -5,6 +5,7 @@ pub fn triple(x: u32) -> u32 {
     x + y
 }
 
+#[hax_lib::ensures(|_| true)]
 pub fn caller() {
     let t = triple(18);
     assert!(t < 100);

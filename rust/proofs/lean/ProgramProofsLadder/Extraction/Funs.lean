@@ -47,7 +47,7 @@ def ch01.ex01_03.triple (x : Std.U32) : RustM Std.U32 := do
   x + y
 
 /-- [program_proofs_ladder::ch01::ex01_03::caller]:
-    Source: 'src/ch01/ex01_03.rs', lines 8:0-11:1
+    Source: 'src/ch01/ex01_03.rs', lines 9:0-12:1
     Visibility: public -/
 def ch01.ex01_03.caller : RustM Unit := do
   let t ← ch01.ex01_03.triple 18#u32

@@ -66,6 +66,17 @@ def ch01.ex01_03.triple.spec (x : Std.U32) : Prop :=
   ⦃ ⇓ res => ⌜ (ch01.ex01_03.triple.post x res).holds ⌝ ⦄
 
 
+/-- [program_proofs_ladder::ch01::ex01_03::caller::post]:
+    Source: 'src/ch01/ex01_03.rs', lines 8:0-8:29 -/
+@[reducible] def ch01.ex01_03.caller.post (_ : Unit) : RustM Bool := do
+               ok true
+
+def ch01.ex01_03.caller.spec : Prop :=
+  ⦃ ⌜ True ⌝ ⦄
+  ch01.ex01_03.caller
+  ⦃ ⇓ res => ⌜ (ch01.ex01_03.caller.post res).holds ⌝ ⦄
+
+
 /-- [program_proofs_ladder::ch01::ex01_05::triple::pre]:
     Source: 'src/ch01/ex01_05.rs', lines 1:0-4:2 -/
 @[reducible]

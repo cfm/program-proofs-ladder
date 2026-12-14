@@ -2,11 +2,12 @@
 
 In this repository I intend to accumulate example solutions to the exercises in
 Leino's [_Program Proofs_] textbook in different languages and [verifiers],
-initially these three:
+initially these ~~three~~ 3.5:
 
 1. The original [Dafny]
 2. [Go], under the [Gobra] verifier
-3. [Rust], in the [Lean] theorem prover, via the [hax]/[Aeneas] toolchain
+3. [Rust], in the [Lean] theorem prover, via the (a) [hax] and (b) [Aeneas]
+   toolchains
 
 Working through _Program Proofs_ in triplicate, by hand, is an educational
 exercise for me. (It's not intended as a _shortcut_ for me or anyone else to

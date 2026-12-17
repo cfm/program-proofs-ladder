@@ -2,14 +2,15 @@
 
 In this repository I intend to accumulate example solutions to the exercises in
 Leino's [_Program Proofs_] textbook in different languages and [verifiers],
-initially these ~~three~~ 3.5:
+currently these four:
 
 1. The original [Dafny]
 2. [Go], under the [Gobra] verifier
 3. [Rust], in the [Lean] theorem prover, via the (a) [hax] and (b) [Aeneas]
    toolchains
+4. Lean, in [Velvet]
 
-Working through _Program Proofs_ in triplicate, by hand, is an educational
+Working through _Program Proofs_ in quadruplicate, by hand, is an educational
 exercise for me. (It's not intended as a _shortcut_ for me or anyone else to
 work through _Program Proofs_ itself!) I take inspiration from the following
 precedents:
@@ -29,6 +30,7 @@ precedents:
 [Lean]: https://lean-lang.org
 [Let's Prove Leftpad]: https://github.com/hwayne/lets-prove-leftpad
 [Rust]: https://rust-lang.org
+[Velvet]: https://velvetprover.dev
 [eth]: https://www.pm.inf.ethz.ch/research/program-proofs.html
 [hax]: https://pereq.dev/hax/
 [implementation ladder]: https://github.com/proof-ladders/implementation-ladder

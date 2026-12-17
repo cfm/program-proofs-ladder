@@ -1,0 +1,12 @@
+name = "program-proofs-ladder"
+version = "0.1.0"
+license = "MIT"
+defaultTargets = ["ProgramProofsLadder"]
+
+[[require]]
+name = "velvet"
+git = "https://github.com/verse-lab/velvet.git"
+rev = "main"
+
+[[lean_lib]]
+name = "ProgramProofsLadder"
